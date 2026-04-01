@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confirmation de réservation - River Plaza Hôtel">
+    <title>Confirmation de Réservation - River Plaza Hôtel</title>
+    <link rel="canonical" href="http://localhost/RiverPlaza/confirmation.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary-color: #1e40af;
+            --primary-dark: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent-color: #f59e0b;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .font-playfair {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .success-animation {
+            animation: successPulse 2s ease-in-out;
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(45deg, #f59e0b, #3b82f6, #10b981);
+            animation: confettiFall 3s linear;
+            z-index: 100;
+        }
+        
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-building text-blue-600 text-2xl mr-3"></i>
+                    <span class="text-2xl font-bold text-gray-800 font-playfair">River Plaza</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600 transition">
+                        <i class="fas fa-home mr-2"></i>Accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Success Message -->
+            <div class="text-center mb-12 fade-in">
+                <div class="success-animation inline-block mb-6">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-check text-green-600 text-4xl"></i>
+                    </div>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 font-playfair text-gradient">
+                    Réservation Confirmée!
+                </h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Merci pour votre réservation au River Plaza. Nous avons le plaisir de vous accueillir pour un séjour inoubliable.
+                </p>
+            </div>
+
+            <!-- Booking Confirmation Card -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 fade-in">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2 font-playfair">Détails de la réservation</h2>
+                        <p class="text-gray-600">Numéro de confirmation: <span id="confirmation-number" class="font-mono font-bold text-blue-600"></span></p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm text-gray-500">Statut</div>
+                        <div class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                            <i class="fas fa-check-circle mr-1"></i>
+                            Confirmée
+                        </div>
+                    </div>
+                </div>
+
+                <div id="booking-summary" class="grid md:grid-cols-2 gap-8">
+                    <!-- Booking details will be populated by JavaScript -->
+                </div>
+
+                <div class="border-t mt-6 pt-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="text-sm text-gray-500">Montant total payé</div>
+                            <div id="total-paid" class="text-2xl font-bold text-green-600"></div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm text-gray-500">Méthode de paiement</div>
+                            <div id="payment-method" class="font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Information -->
+            <div class="bg-blue-50 rounded-2xl p-6 mb-8 fade-in">
+                <h3 class="text-xl font-bold mb-4 font-playfair text-blue-900">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    Informations importantes
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6 text-blue-800">
+                    <div>
+                        <h4 class="font-semibold mb-2">Arrivée</h4>
+                        <ul class="space-y-1 text-sm">
+                            <li>• Check-in: 14h00 - 22h00</li>
+                            <li>• Présentez votre confirmation et pièce d'identité</li>
+                            <li>• Carte de crédit requise pour la caution</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">Départ</h4>
+                        <ul class="space-y-1 text-sm">
+                            <li>• Check-out: 11h00</li>
+                            <li>• Retour des clés à la réception</li>
+                            <li>• Facture détaillée disponible sur demande</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cancellation Policy -->
+            <div class="bg-yellow-50 rounded-2xl p-6 mb-8 fade-in">
+                <h3 class="text-xl font-bold mb-4 font-playfair text-yellow-900">
+                    <i class="fas fa-clock mr-2"></i>
+                    Politique d'annulation
+                </h3>
+                <div class="text-yellow-800">
+                    <p class="mb-3">Votre réservation peut être annulée gratuitement jusqu'à 48h avant la date d'arrivée.</p>
+                    <div class="grid md:grid-cols-3 gap-4 text-sm">
+                        <div class="bg-white p-3 rounded-lg">
+                            <div class="font-semibold">Plus de 48h</div>
+                            <div class="text-green-600">Remboursement complet</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg">
+                            <div class="font-semibold">24-48h</div>
+                            <div class="text-yellow-600">50% de frais</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg">
+                            <div class="font-semibold">Moins de 24h</div>
+                            <div class="text-red-600">Aucun remboursement</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 fade-in">
+                <h3 class="text-xl font-bold mb-4 font-playfair">Besoin d'aide?</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <i class="fas fa-phone text-blue-600 text-2xl mb-2"></i>
+                        <div class="font-semibold">Téléphone</div>
+                        <div class="text-gray-600">+221 33 123 45 67</div>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-envelope text-blue-600 text-2xl mb-2"></i>
+                        <div class="font-semibold">Email</div>
+                        <div class="text-gray-600">contact@riverplaza.com</div>
+                    </div>
+                    <div class="text-center">
+                        <i class="fab fa-whatsapp text-green-500 text-2xl mb-2"></i>
+                        <div class="font-semibold">WhatsApp</div>
+                        <div class="text-gray-600">+221 33 123 45 67</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+                <button onclick="window.print()" class="btn-primary text-white px-8 py-3 rounded-xl font-semibold">
+                    <i class="fas fa-print mr-2"></i>
+                    Imprimer la confirmation
+                </button>
+                <button onclick="emailConfirmation()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-8 py-3 rounded-xl font-semibold transition">
+                    <i class="fas fa-envelope mr-2"></i>
+                    Envoyer par email
+                </button>
+                <a href="index.html" class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-8 py-3 rounded-xl font-semibold transition inline-block text-center">
+                    <i class="fas fa-home mr-2"></i>
+                    Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 River Plaza. Tous droits réservés.</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <a href="#" class="text-gray-400 hover:text-white transition">Mentions légales</a>
+                <a href="#" class="text-gray-400 hover:text-white transition">Politique de confidentialité</a>
+                <a href="#" class="text-gray-400 hover:text-white transition">Conditions générales</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Get booking and payment data from localStorage
+        const bookingData = JSON.parse(localStorage.getItem('bookingData') || '{}');
+        const paymentData = JSON.parse(localStorage.getItem('paymentData') || '{}');
+        
+        // Generate confirmation number
+        function generateConfirmationNumber() {
+            const prefix = 'RP';
+            const date = new Date();
+            const year = date.getFullYear();
+            const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+            return `${prefix}${year}${random}`;
+        }
+        
+        // Populate booking summary
+        function populateBookingSummary() {
+            const summaryContainer = document.getElementById('booking-summary');
+            
+            if (!bookingData || !bookingData.roomType) {
+                summaryContainer.innerHTML = '<p class="text-gray-500">Aucune donnée de réservation trouvée</p>';
+                return;
+            }
+            
+            const checkin = new Date(bookingData.checkin);
+            const checkout = new Date(bookingData.checkout);
+            const nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+            
+            summaryContainer.innerHTML = `
+                <div>
+                    <h3 class="font-semibold mb-3 text-lg">Informations du séjour</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Type de chambre:</span>
+                            <span class="font-medium">${bookingData.roomType.charAt(0).toUpperCase() + bookingData.roomType.slice(1)}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Date d'arrivée:</span>
+                            <span class="font-medium">${checkin.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Date de départ:</span>
+                            <span class="font-medium">${checkout.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Nombre de nuits:</span>
+                            <span class="font-medium">${nights} ${nights > 1 ? 'nuits' : 'nuit'}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Adultes:</span>
+                            <span class="font-medium">${bookingData.adults}</span>
+                        </div>
+                        ${bookingData.children > 0 ? `
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Enfants:</span>
+                            <span class="font-medium">${bookingData.children}</span>
+                        </div>
+                        ` : ''}
+                        ${bookingData.requests ? `
+                        <div class="pt-2 border-t">
+                            <div class="text-gray-600 mb-1">Demandes spéciales:</div>
+                            <div class="text-sm bg-gray-50 p-2 rounded">${bookingData.requests}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-3 text-lg">Informations du client</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Nom:</span>
+                            <span class="font-medium">${bookingData.firstName} ${bookingData.lastName}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Email:</span>
+                            <span class="font-medium">${bookingData.email}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Téléphone:</span>
+                            <span class="font-medium">${bookingData.phone}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Update payment information
+            document.getElementById('total-paid').textContent = paymentData.amount || '0€';
+            document.getElementById('payment-method').textContent = 
+                paymentData.paymentMethod === 'card' ? 'Carte bancaire' : 'PayPal';
+        }
+        
+        // Email confirmation (simulation)
+        function emailConfirmation() {
+            // Show loading state
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Envoi en cours...';
+            btn.disabled = true;
+            
+            // Simulate email sending
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check mr-2"></i>Email envoyé!';
+                btn.classList.add('bg-green-600', 'text-white');
+                btn.classList.remove('bg-gray-200', 'text-gray-800');
+                
+                // Reset after 3 seconds
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    btn.classList.remove('bg-green-600', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-800');
+                }, 3000);
+            }, 2000);
+        }
+        
+        // Create confetti effect
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = ['#f59e0b', '#3b82f6', '#10b981', '#ef4444', '#8b5cf6'][Math.floor(Math.random() * 5)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set confirmation number
+            document.getElementById('confirmation-number').textContent = generateConfirmationNumber();
+            
+            // Populate booking details
+            populateBookingSummary();
+            
+            // Create celebration effect
+            createConfetti();
+            
+            // Store confirmation data
+            const confirmationData = {
+                ...bookingData,
+                ...paymentData,
+                confirmationNumber: document.getElementById('confirmation-number').textContent,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('confirmationData', JSON.stringify(confirmationData));
+            
+            // Clear booking and payment data (optional)
+            // localStorage.removeItem('bookingData');
+            // localStorage.removeItem('paymentData');
+        });
+    </script>
+</body>
+</html>

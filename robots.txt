@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: http://localhost/RiverPlaza/sitemap.xml
+
+# Block unnecessary files
+Disallow: /script.js.map
+Disallow: /*.json$
+Disallow: /*.log$
+
+# Allow important assets
+Allow: /images/
+Allow: /css/
+Allow: /js/
+
+# Crawl delay (optional, remove for production)
+Crawl-delay: 1
